@@ -1,4 +1,9 @@
 #!/bin/sh
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+project_root=$(CDPATH= cd -- "${script_dir}/../../.." && pwd)
+export PYTHONPATH="${project_root}${PYTHONPATH:+:${PYTHONPATH}}"
+cd "${script_dir}" || exit 1
+
 env="StarCraft2"
 map="5m_vs_6m"
 algo="rmappo"
